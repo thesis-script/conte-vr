@@ -4,6 +4,8 @@ import { ChevronLeft, ChevronRight, Volume2, Eye, X, BookOpen } from "lucide-rea
 import StudentLayout from "../../components/StudentLayout";
 import StoryPath from "../../components/StoryPath";
 import { useData } from "../../context/DataContext";
+import { useSubscription } from "../../hooks/useSubscription";
+import PremiumLock from "../../components/PremiumLock";
 
 function speak(text) {
   if (!("speechSynthesis" in window)) return;
@@ -20,9 +22,13 @@ export default function StoryExperience() {
   const { stories } = useData();
   const [index, setIndex] = useState(0);
   const [revealedWord, setRevealedWord] = useState(null);
+  const { accessFor } = useSubscription();
 
   const story = stories.find((s) => s.id === storyId);
   const scenes = story?.scenes || [];
+
+  const access = accessFor(story);
+  if (story && access !== "free") return <PremiumLock story={story} status={access} />;
 
   if (!story || scenes.length === 0) {
     return (

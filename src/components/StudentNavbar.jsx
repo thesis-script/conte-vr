@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { BookOpenText, User, LogOut, Home, LogIn, Sparkles, Film, Headset } from "lucide-react";
 import { useApp } from "../context/AppContext";
+import NotificationBell from "./NotificationBell";
 
 export default function StudentNavbar() {
   const { user, logout } = useApp();
@@ -47,6 +48,7 @@ export default function StudentNavbar() {
         <div className="flex items-center gap-3">
           {user ? (
             <>
+              <NotificationBell />
               <button
                 type="button"
                 onClick={() => navigate("/eleve/videos")}

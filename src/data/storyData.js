@@ -2,6 +2,10 @@
 // Ces valeurs ne sont utilisées que lors du tout premier chargement :
 // ensuite, tout est lu/écrit depuis localStorage via DataContext.
 
+import { premiumStories, premiumQuizzes } from "./premiumStories";
+
+export { premiumStories, premiumQuizzes };
+
 const mainScenes = [
   {
     id: 1,
@@ -151,9 +155,11 @@ export const seedStories = [
     status: "Brouillon",
     scenes: [],
   },
+  ...premiumStories,
 ];
 
 export const seedQuizzes = {
+  ...premiumQuizzes,
   "petit-garcon-sorciere": [
     {
       id: "q1",

@@ -9,6 +9,7 @@ import StorySelect from "./pages/student/StorySelect";
 import StoryExperience from "./pages/student/StoryExperience";
 import Quiz from "./pages/student/Quiz";
 import Profile from "./pages/student/Profile";
+import Subscription from "./pages/student/Subscription";
 
 import Dashboard from "./pages/teacher/Dashboard";
 import Students from "./pages/teacher/Students";
@@ -16,6 +17,7 @@ import Stories from "./pages/teacher/Stories";
 import Quizzes from "./pages/teacher/Quizzes";
 import TeacherProfile from "./pages/teacher/Profile";
 import Videos from "./pages/shared/Videos";
+import SubscriptionRequests from "./pages/teacher/SubscriptionRequests";
 
 export default function App() {
   return (
@@ -67,6 +69,22 @@ export default function App() {
             }
           />
           <Route
+            path="/eleve/abonnement"
+            element={
+              <ProtectedRoute role="eleve">
+                <Subscription />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/eleve/abonnement/:storyId"
+            element={
+              <ProtectedRoute role="eleve">
+                <Subscription />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/eleve/videos"
             element={
               <ProtectedRoute role="eleve">
@@ -104,6 +122,14 @@ export default function App() {
             element={
               <ProtectedRoute role="enseignant">
                 <Quizzes />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/enseignant/abonnements"
+            element={
+              <ProtectedRoute role="enseignant">
+                <SubscriptionRequests />
               </ProtectedRoute>
             }
           />

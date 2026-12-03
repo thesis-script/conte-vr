@@ -1,12 +1,14 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Users, BookOpen, HelpCircle, LogOut, Menu, X, UserCircle, Film, Headset } from "lucide-react";
+import { LayoutDashboard, Users, BookOpen, HelpCircle, LogOut, Menu, X, UserCircle, Film, Headset, Crown } from "lucide-react";
 import { useState } from "react";
-import { useApp } from "../context/AppContext"
+import { useApp } from "../context/AppContext";
+import { useData } from "../context/DataContext";
 const links = [
   { to: "/enseignant/tableau-de-bord", label: "Tableau de bord", icon: LayoutDashboard },
   { to: "/enseignant/eleves", label: "Élèves", icon: Users },
   { to: "/enseignant/histoires", label: "Histoires", icon: BookOpen },
   { to: "/enseignant/evaluations", label: "Évaluations", icon: HelpCircle },
+  { to: "/enseignant/abonnements", label: "Abonnements", icon: Crown, badge: "pending" },
   { to: "/enseignant/videos", label: "Vidéos", icon: Film },
   { to: "/enseignant/profil", label: "Mon profil", icon: UserCircle },
 ];
@@ -16,6 +18,14 @@ export default function TeacherLayout({ children }) {
   const navigate = useNavigate();
   const { user, logout } = useApp();
   const [open, setOpen] = useState(false);
+  const { subscriptions } = useData();
+  const pendingCount = subscriptions.filter((r) => r.status === "pending").length;
+  const badgeFor = (link) =>
+    link.badge === "pending" && pendingCount > 0 ? (
+      <span className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-terracotta text-white text-[11px] font-semibold flex items-center justify-center">
+        {pendingCount}
+      </span>
+    ) : null;
 
   return (
     <div className="min-h-screen bg-paper-gradient text-navy font-body flex">
@@ -28,7 +38,8 @@ export default function TeacherLayout({ children }) {
           </span>
         </Link>
         <nav className="flex flex-col gap-1 flex-1">
-          {links.map(({ to, label, icon: Icon }) => {
+          {links.map((link) => {
+            const { to, label, icon: Icon } = link;
             const active = location.pathname === to;
             return (
               <Link
@@ -39,6 +50,7 @@ export default function TeacherLayout({ children }) {
               >
                 <Icon size={18} />
                 {label}
+                {badgeFor(link)}
               </Link>
             );
           })}
@@ -81,13 +93,18 @@ export default function TeacherLayout({ children }) {
             Conte<span className="text-terracotta">VR</span>
           </span>
         </Link>
-        <button onClick={() => setOpen(!open)} className="text-navy p-1" aria-label="Menu">
+        <button onClick={() => setOpen(!open)} className="relative text-navy p-1" aria-label="Menu">
+          {pendingCount > 0 && !open && (
+            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-terracotta" />
+          )}
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
       {open && (
         <div className="md:hidden fixed inset-0 z-30 bg-white/95 backdrop-blur-md pt-16 px-5 flex flex-col gap-1">
-          {links.map(({ to, label, icon: Icon }) => (
+          {links.map((link) => {
+            const { to, label, icon: Icon } = link;
+            return (
             <Link
               key={to}
               to={to}
@@ -95,8 +112,10 @@ export default function TeacherLayout({ children }) {
               className="flex items-center gap-3 px-4 py-3 rounded-xl text-base text-navy/80 hover:bg-royal/8"
             >
               <Icon size={18} /> {label}
+              {badgeFor(link)}
             </Link>
-          ))}
+            );
+          })}
           <button
             type="button"
             onClick={() => {

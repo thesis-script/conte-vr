@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Plus, Pencil, Trash2, Check, X, Layers, BookText } from "lucide-react";
+import { Plus, Pencil, Trash2, Check, X, Layers, BookText, Crown } from "lucide-react";
 import TeacherLayout from "../../components/TeacherLayout";
 import Button from "../../components/Button";
 import { useData } from "../../context/DataContext";
 
-const emptyForm = { title: "", summary: "", level: "2ème année moyenne", cover: "📘", duration: "", status: "Brouillon" };
+const emptyForm = { title: "", summary: "", level: "2ème année moyenne", cover: "📘", duration: "", status: "Brouillon", premium: false };
 
 const ICON_OPTIONS = [
   "📘", "📗", "📙", "📕", "📖", "📚", "📜", "🪄",
@@ -26,7 +26,7 @@ export default function Stories() {
   }
 
   function startEdit(s) {
-    setForm({ title: s.title, summary: s.summary, level: s.level, cover: s.cover, duration: s.duration, status: s.status });
+    setForm({ title: s.title, summary: s.summary, level: s.level, cover: s.cover, duration: s.duration, status: s.status, premium: Boolean(s.premium) });
     setEditingId(s.id);
   }
 
@@ -126,6 +126,22 @@ export default function Stories() {
               Seules les histoires « Publié » sont visibles par les élèves.
             </span>
           </label>
+          <label className="flex items-start gap-3 rounded-xl bg-white border border-gold/30 px-4 py-3 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={form.premium}
+              onChange={(e) => setForm({ ...form, premium: e.target.checked })}
+              className="mt-0.5 accent-terracotta w-4 h-4"
+            />
+            <span>
+              <span className="flex items-center gap-1.5 text-sm font-medium text-navy">
+                <Crown size={14} className="text-terracotta" /> Réservé aux abonnés (premium)
+              </span>
+              <span className="block text-[11px] text-navy/50 mt-0.5">
+                Le conte apparaît dans la liste des élèves, mais reste verrouillé tant qu'ils ne sont pas abonnés.
+              </span>
+            </span>
+          </label>
           <div className="flex gap-2 justify-end">
             <Button variant="ghost" onClick={() => setEditingId(null)} className="!px-3 !py-1.5 text-xs">
               <X size={14} /> Annuler
@@ -152,6 +168,11 @@ export default function Stories() {
                   >
                     {s.status}
                   </span>
+                  {s.premium && (
+                    <span className="inline-flex items-center gap-1 mt-1 ml-1.5 text-[11px] font-mono px-2 py-0.5 rounded-full bg-gold/25 text-terracotta">
+                      <Crown size={11} /> Premium
+                    </span>
+                  )}
                 </div>
               </div>
               <div className="flex items-center gap-1 shrink-0">

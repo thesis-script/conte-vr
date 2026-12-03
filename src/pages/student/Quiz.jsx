@@ -5,6 +5,8 @@ import StudentLayout from "../../components/StudentLayout";
 import Button from "../../components/Button";
 import { useApp } from "../../context/AppContext";
 import { useData } from "../../context/DataContext";
+import { useSubscription } from "../../hooks/useSubscription";
+import PremiumLock from "../../components/PremiumLock";
 
 function MatchQuestion({ question, onComplete }) {
   const [matched, setMatched] = useState([]);
@@ -84,8 +86,12 @@ export default function Quiz() {
   const [matchDone, setMatchDone] = useState(false);
   const [finished, setFinished] = useState(false);
 
+  const { accessFor } = useSubscription();
+
   const story = stories.find((s) => s.id === storyId) || { title: "" };
   const quiz = quizzes[storyId] || [];
+
+  if (story.premium) return <PremiumLock story={story} status={accessFor(story)} />;
 
   if (quiz.length === 0) {
     return (
