@@ -19,9 +19,9 @@ export default function StudentNavbar() {
     <header className="sticky top-0 z-40 border-b border-bright/15 bg-white/85 backdrop-blur-md">
       <div className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
         <Link to="/eleve/accueil" className="flex items-center gap-2 group">
-          <span className="text-2xl group-hover:animate-float"><img src="/logo.jpg" alt="ConteVR" className="w-10 h-10" style={{ borderRadius: "20%" }} /></span>
+          <span className="text-2xl group-hover:animate-float"><img src="/logo.jpg" alt="Méta FLE" className="w-10 h-10" style={{ borderRadius: "20%" }} /></span>
           <span className="font-display text-xl tracking-wide text-navy">
-            Conte<span className="text-terracotta">VR</span>
+            Méta<span className="text-terracotta">FLE</span>
           </span>
         </Link>
 

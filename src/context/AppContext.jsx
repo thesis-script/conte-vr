@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useEffect } from "react";
 
 const AppContext = createContext(null);
 
-const STORAGE_KEY = "contevr_session";
+const STORAGE_KEY = "méta fle_session";
 
 export function AppProvider({ children }) {
   const [user, setUser] = useState(() => {
@@ -16,7 +16,7 @@ export function AppProvider({ children }) {
 
   const [progress, setProgress] = useState(() => {
     try {
-      const raw = localStorage.getItem("contevr_progress");
+      const raw = localStorage.getItem("méta fle_progress");
       return raw ? JSON.parse(raw) : { lastScore: null, storiesDone: 0, sceneIndex: 0 };
     } catch {
       return { lastScore: null, storiesDone: 0, sceneIndex: 0 };
@@ -29,7 +29,7 @@ export function AppProvider({ children }) {
   }, [user]);
 
   useEffect(() => {
-    localStorage.setItem("contevr_progress", JSON.stringify(progress));
+    localStorage.setItem("méta fle_progress", JSON.stringify(progress));
   }, [progress]);
 
   function login(name, role) {

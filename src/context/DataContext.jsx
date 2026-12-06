@@ -13,12 +13,12 @@ import { deleteStoredVideo, listStoredVideos, readStoredVideo, saveStoredVideo }
 const DataContext = createContext(null);
 
 const KEYS = {
-  stories: "contevr_stories",
-  quizzes: "contevr_quizzes",
-  students: "contevr_students",
-  teacherProfile: "contevr_teacher_profile",
-  subscriptions: "contevr_subscriptions",
-  seedVersion: "contevr_seed_version",
+  stories: "méta fle_stories",
+  quizzes: "méta fle_quizzes",
+  students: "méta fle_students",
+  teacherProfile: "méta fle_teacher_profile",
+  subscriptions: "méta fle_subscriptions",
+  seedVersion: "méta fle_seed_version",
 };
 
 const SEED_VERSION = 2;

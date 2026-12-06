@@ -110,10 +110,10 @@ export default function Home() {
                 custom={1}
                 className="font-display text-4xl md:text-6xl leading-[1.05] text-navy mb-5"
               >
-                Apprends le français en{" "}
+                Plongez dans les contes,{" "}
                 <span className="relative inline-block">
                   <span className="relative z-10 bg-gradient-to-r from-terracotta via-gold to-lavender bg-clip-text text-transparent">
-                    vivant un conte
+                    apprenez, 
                   </span>
                   <motion.span
                     className="absolute left-0 right-0 bottom-1 h-3 bg-gold/25 -z-0 rounded-full"
@@ -123,7 +123,7 @@ export default function Home() {
                     style={{ transformOrigin: "left" }}
                   />
                 </span>
-                , pas en le lisant.
+                imaginez, vivez.
               </motion.h1>
 
               <motion.p
@@ -133,7 +133,7 @@ export default function Home() {
                 custom={2}
                 className="text-navy/70 text-base md:text-lg leading-relaxed mb-7 max-w-xl"
               >
-                La plateforme ConteVR facilite l'apprentissage du vocabulaire français chez les
+                La plateforme Méta FLE facilite l'apprentissage du vocabulaire français chez les
                 élèves de deuxième année moyenne grâce à une expérience immersive en réalité
                 virtuelle, basée sur le conte{" "}
                 <em className="text-pinkpurple not-italic font-semibold">

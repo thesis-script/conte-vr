@@ -32,9 +32,9 @@ export default function TeacherLayout({ children }) {
       {/* Sidebar - desktop */}
       <aside className="hidden md:flex md:flex-col w-64 shrink-0 border-r border-bright/15 bg-white/80 backdrop-blur-md p-5">
         <Link to="/enseignant/tableau-de-bord" className="flex items-center gap-2 mb-10 px-2">
-          <span className="text-2xl"><img src="/logo.jpg" alt="ConteVR" className="w-10 h-10" style={{ borderRadius: "20%" }} /></span>
+          <span className="text-2xl"><img src="/logo.jpg" alt="Méta FLE" className="w-10 h-10" style={{ borderRadius: "20%" }} /></span>
           <span className="font-display text-xl text-navy">
-            Conte<span className="text-terracotta">VR</span>
+            Méta<span className="text-terracotta">FLE</span>
           </span>
         </Link>
         <nav className="flex flex-col gap-1 flex-1">
@@ -88,9 +88,9 @@ export default function TeacherLayout({ children }) {
       {/* Mobile header */}
       <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-bright/15 flex items-center justify-between px-4 py-3">
         <Link to="/enseignant/tableau-de-bord" className="flex items-center gap-2">
-          <span className="text-xl"><img src="/logo.jpg" alt="ConteVR" className="w-10 h-10" style={{ borderRadius: "20%" }} /></span>
+          <span className="text-xl"><img src="/logo.jpg" alt="Méta FLE" className="w-10 h-10" style={{ borderRadius: "20%" }} /></span>
           <span className="font-display text-lg text-navy">
-            Conte<span className="text-terracotta">VR</span>
+            Méta<span className="text-terracotta">FLE</span>
           </span>
         </Link>
         <button onClick={() => setOpen(!open)} className="relative text-navy p-1" aria-label="Menu">
