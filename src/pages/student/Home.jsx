@@ -133,11 +133,7 @@ export default function Home() {
                 custom={2}
                 className="text-navy/70 text-base md:text-lg leading-relaxed mb-7 max-w-xl"
               >
-<<<<<<< HEAD
                 La plateforme ConteVR facilite l'apprentissage du vocabulaire français chez les
-=======
-                La plateforme Méta FLE facilite l'apprentissage du vocabulaire français chez les
->>>>>>> ca7a431 (Initial commit)
                 élèves de deuxième année moyenne grâce à une expérience immersive en réalité
                 virtuelle, basée sur le conte{" "}
                 <em className="text-pinkpurple not-italic font-semibold">

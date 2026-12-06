@@ -39,15 +39,9 @@ export default function Login() {
     <div className="min-h-screen bg-paper-gradient text-navy font-body flex items-center justify-center px-5 py-12">
       <div className="w-full max-w-md">
         <Link to="/" className="flex items-center justify-center gap-2 mb-8">
-<<<<<<< HEAD
           <span className="text-3xl"><img src="/logo.jpg" alt="ConteVR" className="w-10 h-10" style={{ borderRadius: "20%" }} /></span>
           <span className="font-display text-2xl text-navy">
             Conte<span className="text-terracotta">VR</span>
-=======
-          <span className="text-3xl"><img src="/logo.jpg" alt="Méta FLE" className="w-10 h-10" style={{ borderRadius: "20%" }} /></span>
-          <span className="font-display text-2xl text-navy">
-            Méta<span className="text-terracotta">FLE</span>
->>>>>>> ca7a431 (Initial commit)
           </span>
         </Link>
 
@@ -113,11 +107,7 @@ export default function Login() {
         </div>
 
         <p className="text-center text-xs text-navy/45 mt-6">
-<<<<<<< HEAD
           Prototype ConteVR — données de démonstration uniquement.
-=======
-          Prototype Méta FLE — données de démonstration uniquement.
->>>>>>> ca7a431 (Initial commit)
         </p>
       </div>
     </div>

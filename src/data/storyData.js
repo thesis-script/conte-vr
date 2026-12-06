@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 // Données de démonstration (seed) pour ConteVR.
-=======
-// Données de démonstration (seed) pour Méta FLE.
->>>>>>> ca7a431 (Initial commit)
 // Ces valeurs ne sont utilisées que lors du tout premier chargement :
 // ensuite, tout est lu/écrit depuis localStorage via DataContext.
 
@@ -226,11 +222,7 @@ export const seedStudents = [
 export const seedTeacherProfile = {
   prenom: "Sarah",
   nom: "Bensaid",
-<<<<<<< HEAD
   email: "s.bensaid@ecole-contevr.dz",
-=======
-  email: "s.bensaid@ecole-méta fle.dz",
->>>>>>> ca7a431 (Initial commit)
   matiere: "Français",
   telephone: "05 55 12 34 56",
   etablissement: "Collège El Amir Abdelkader",
