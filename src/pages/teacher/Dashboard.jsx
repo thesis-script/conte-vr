@@ -18,7 +18,11 @@ export default function Dashboard() {
       <div className="mb-8">
         <span className="text-xs uppercase tracking-wider text-bright font-mono">Tableau de bord</span>
         <h1 className="font-display text-3xl text-navy mt-1">Vue d'ensemble</h1>
+<<<<<<< HEAD
         <p className="text-navy/60 mt-2">Suis l'activité de tes élèves sur ConteVR.</p>
+=======
+        <p className="text-navy/60 mt-2">Suis l'activité de tes élèves sur Méta FLE.</p>
+>>>>>>> ca7a431 (Initial commit)
       </div>
 
       <div className="grid sm:grid-cols-3 gap-4 mb-10">

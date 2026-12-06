@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 const DATABASE_NAME = "contevr_video_library";
+=======
+const DATABASE_NAME = "méta fle_video_library";
+>>>>>>> ca7a431 (Initial commit)
 const STORE_NAME = "videos";
 const DATABASE_VERSION = 1;
 export const VIDEO_RETENTION_DAYS = 30;
